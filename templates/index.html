@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JTL File Processor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        function handleOptionChange() {
+            var option = document.getElementById("option").value;
+
+            document.getElementById("baselineFile").style.display = "none";
+            document.getElementById("SLA").style.display = "none";
+            document.getElementById("currentFile").style.display = "none";
+            document.getElementById("breachFilter").style.display = "none";
+
+            if (option === "A" || option === "C") {
+                document.getElementById("currentFile").style.display = "block";
+            } else if (option === "D") {
+                document.getElementById("currentFile").style.display = "block";
+                document.getElementById("breachFilter").style.display = "block";
+                document.getElementById("SLA").style.display = "block";
+            } else if (option === "B") {
+                document.getElementById("currentFile").style.display = "block";
+                document.getElementById("baselineFile").style.display = "block";
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Title -->
+    <h1 class="title">⚙️ JTL Utility</h1>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+
+        <!-- LEFT: XML to CSV -->
+        <div class="card">
+            <h2>Convert XML → CSV</h2>
+
+            <form method="POST" action="/xml-to-csv">
+                <label>Enter XML JTL File Name:</label>
+                <input type="text" name="filename" placeholder="example.jtl" required>
+
+                <button type="submit">Convert</button>
+            </form>
+        </div>
+
+        <!-- RIGHT: Features -->
+        <div class="card">
+            <h2>Extract Insights</h2>
+
+            <form method="POST" action="/features">
+
+                <label>Select Option:</label>
+                <select name="option" id="option" onchange="handleOptionChange()">
+                    <option value="">Select</option>
+                    <option value="A">Failed Status Code Details</option>
+                    <option value="B">Comparison Of Two JTL Files</option>
+                    <option value="C">Failed APIs Inside Transaction</option>
+                    <option value="D">SLA Breached details</option>
+                </select>
+
+                <div id="currentFile" style="display:none;">
+                    <input type="text" name="currentfile" placeholder="Enter current filename">
+                </div>
+
+                <div id="baselineFile" style="display:none;">
+                    <input type="text" name="baselinefile" placeholder="Enter baseline filename">
+                </div>
+
+                <div id="breachFilter" style="display:none;">
+                    <select name="resOption" id="resOption">
+                        <option value="">Select Respose Time Filter</option>
+                        <option value="AVG">Average</option>
+                        <option value="P90">P90</option>
+                        <option value="P95">P95</option>
+                    </select>
+                </div>
+
+                <div id="SLA" style="display:none;">
+                    <input type="text" name="SLA" placeholder="Enter SLA value">
+                </div>
+
+                <button type="submit">Run</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

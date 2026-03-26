@@ -1,0 +1,119 @@
+/* Reset & base */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #d9e4f5);
+    margin: 0;
+    padding: 0;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    margin-top: 30px;
+    color: #2c3e50;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+/* Main layout */
+.main-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px auto;
+    width: 90%;
+
+    align-items: flex-start; /* 🔥 Prevent equal height issue */
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 25px;
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+
+    height: fit-content; /* 🔥 Important */
+}
+
+/* Card hover */
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Section headings */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #34495e;
+}
+
+/* Labels */
+label {
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Inputs & dropdown */
+input[type="text"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Focus effect */
+input:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+button:hover {
+    background: linear-gradient(135deg, #0056b3, #003f7f);
+    transform: scale(1.03);
+}
+
+/* Dynamic sections spacing */
+#currentFile,
+#baselineFile,
+#SLA,
+#breachFilter {
+    margin-bottom: 10px;
+}
+
+/* Responsive (mobile view) */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
